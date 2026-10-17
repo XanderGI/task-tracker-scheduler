@@ -26,4 +26,18 @@ public class ReportEmailFormatterTest {
                 .contains("Купить молоко")
                 .contains("14.10.2026 10:00");
     }
+
+    @Test
+    void format_whenTextIsNull_doesNotPrintNull() {
+        ReportEmailFormatter formatter = new ReportEmailFormatter(ZoneId.of("UTC"), Clock.systemUTC());
+        UserTasksReportDto report = new UserTasksReportDto("a@b.c", List.of(),
+                List.of(new TaskReportDto("Купить молоко", null,
+                        Instant.parse("2026-10-16T10:00:00Z"))));
+
+        String result = formatter.format(report);
+
+        assertThat(result)
+                .contains("Купить молоко")
+                .doesNotContain("null");
+    }
 }
