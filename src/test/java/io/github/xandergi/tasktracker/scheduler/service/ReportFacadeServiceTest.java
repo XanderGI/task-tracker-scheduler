@@ -1,7 +1,6 @@
 package io.github.xandergi.tasktracker.scheduler.service;
 
 import io.github.xandergi.tasktracker.scheduler.client.BackendClient;
-import io.github.xandergi.tasktracker.scheduler.publisher.TaskReportNotificationPublisher;
 import io.github.xandergi.tasktracker.scheduler.service.impl.ReportFacadeServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,14 +22,14 @@ public class ReportFacadeServiceTest {
     private BackendClient backendClient;
 
     @Mock
-    private TaskReportNotificationPublisher publisher;
+    private SummarizeRequestService requestService;
 
     private ReportFacadeServiceImpl service;
 
     @BeforeEach
     public void setUp() {
         Clock clock = Clock.fixed(Instant.parse("2026-10-16T00:00:00Z"), ZoneOffset.UTC);
-        service = new ReportFacadeServiceImpl(backendClient, Duration.ofHours(24), clock, publisher);
+        service = new ReportFacadeServiceImpl(backendClient, Duration.ofHours(24), clock, requestService);
     }
 
     @Test

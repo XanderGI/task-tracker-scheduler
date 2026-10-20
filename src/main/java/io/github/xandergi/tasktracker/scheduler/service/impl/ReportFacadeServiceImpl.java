@@ -2,8 +2,8 @@ package io.github.xandergi.tasktracker.scheduler.service.impl;
 
 import io.github.xandergi.tasktracker.scheduler.client.BackendClient;
 import io.github.xandergi.tasktracker.scheduler.dto.UserTasksReportDto;
-import io.github.xandergi.tasktracker.scheduler.publisher.TaskReportNotificationPublisher;
 import io.github.xandergi.tasktracker.scheduler.service.ReportFacadeService;
+import io.github.xandergi.tasktracker.scheduler.service.SummarizeRequestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -19,17 +19,17 @@ public class ReportFacadeServiceImpl implements ReportFacadeService {
     private final BackendClient backendClient;
     private final Duration window;
     private final Clock clock;
-    private final TaskReportNotificationPublisher publisher;
+    private final SummarizeRequestService requestService;
 
     public ReportFacadeServiceImpl(BackendClient backendClient,
                                    @Value("${report.window}") Duration window,
                                    Clock clock,
-                                   TaskReportNotificationPublisher publisher
+                                   SummarizeRequestService requestService
     ) {
         this.backendClient = backendClient;
         this.window = window;
         this.clock = clock;
-        this.publisher = publisher;
+        this.requestService = requestService;
     }
 
     @Override
@@ -41,12 +41,7 @@ public class ReportFacadeServiceImpl implements ReportFacadeService {
         log.info("count of clients: {}", reports.size());
 
         for (UserTasksReportDto report : reports) {
-            try {
-                publisher.sendTaskReport(report);
-            } catch (Exception e) {
-                log.error("failed to publish report for {}", report.email(), e);
-            }
+            requestService.submit(report);
         }
-
     }
 }
