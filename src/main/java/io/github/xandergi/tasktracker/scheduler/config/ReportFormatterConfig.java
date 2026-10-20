@@ -12,10 +12,12 @@ import java.time.ZoneId;
 public class ReportFormatterConfig {
 
     @Bean
-    public ReportEmailFormatter reportEmailFormatter(
-            @Value("${app.timezone}") String timezone,
-            Clock clock
-    ) {
-        return new ReportEmailFormatter(ZoneId.of(timezone), clock);
+    public ZoneId zoneId(@Value("${app.timezone}") String timezone) {
+        return ZoneId.of(timezone);
+    }
+
+    @Bean
+    public ReportEmailFormatter reportEmailFormatter(ZoneId zoneId, Clock clock) {
+        return new ReportEmailFormatter(zoneId, clock);
     }
 }
