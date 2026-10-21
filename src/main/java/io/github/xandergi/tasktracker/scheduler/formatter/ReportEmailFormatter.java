@@ -29,6 +29,10 @@ public class ReportEmailFormatter {
         return String.format(TITLE_TEMPLATE, TITLE_DATE_FORMATTER.format(reportDate));
     }
 
+    public String getStubText() {
+        return "stub-text for email-sender-service";
+    }
+
     public String format(UserTasksReportDto report) {
         StringBuilder sb = new StringBuilder();
 
