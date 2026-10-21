@@ -1,8 +1,8 @@
 package io.github.xandergi.tasktracker.scheduler.publisher;
 
-import io.github.xandergi.tasktracker.scheduler.dto.UserTasksReportDto;
+import io.github.xandergi.tasktracker.scheduler.event.ReportTaskEvent;
 
 public interface TaskReportNotificationPublisher {
 
-    void sendTaskReport(UserTasksReportDto userTasksReport);
+    void sendReport(ReportTaskEvent event);
 }
