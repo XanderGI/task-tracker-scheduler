@@ -6,7 +6,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,5 +31,28 @@ public class AwaitingReportStoreImpl implements AwaitingReportStore {
     @Override
     public Optional<AwaitingReport> take(UUID requestId) {
         return Optional.ofNullable(awaitingStore.remove(requestId));
+    }
+
+    @Override
+    public Map<UUID, AwaitingReport> takeExpired(Duration timeout) {
+        Map<UUID, AwaitingReport> resultMap = new HashMap<>();
+
+        Instant now = Instant.now(clock);
+        Instant cutoff = now.minus(timeout);
+
+        for (Map.Entry<UUID, AwaitingReport> entry : awaitingStore.entrySet()) {
+            AwaitingReport report = entry.getValue();
+            UUID key = entry.getKey();
+
+            if (report.createdAt().isBefore(cutoff)) {
+                AwaitingReport removed = awaitingStore.remove(key);
+
+                if (removed != null) {
+                    resultMap.put(key, removed);
+                }
+            }
+        }
+
+        return resultMap;
     }
 }
