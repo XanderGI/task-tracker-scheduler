@@ -23,8 +23,10 @@ public class SummarizeResponseServiceImpl implements SummarizeResponseService {
                         awaitingReport -> {
                             if (event.text() == null || event.status() != SummarizeStatusCode.OK) {
                                 deliveryService.sendStubReport(awaitingReport.email());
+                                log.info("send stub report: requestId={}, email={}", event.requestId(), awaitingReport.email());
                             } else {
                                 deliveryService.sendReport(awaitingReport.email(), event.text());
+                                log.info("send summarization report: requestId={}, email={}", event.requestId(), awaitingReport.email());
                             }
                         },
                         () -> log.warn("report not found for request id={}", event.requestId())
