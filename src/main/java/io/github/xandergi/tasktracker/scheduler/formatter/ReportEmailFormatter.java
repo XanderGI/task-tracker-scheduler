@@ -1,13 +1,9 @@
 package io.github.xandergi.tasktracker.scheduler.formatter;
 
-import io.github.xandergi.tasktracker.scheduler.dto.TaskReportDto;
-import io.github.xandergi.tasktracker.scheduler.dto.UserTasksReportDto;
-
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 
 public class ReportEmailFormatter {
     private static final DateTimeFormatter TITLE_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
@@ -30,38 +26,9 @@ public class ReportEmailFormatter {
     }
 
     public String getStubText() {
-        return "stub-text for email-sender-service";
-    }
-
-    public String format(UserTasksReportDto report) {
-        StringBuilder sb = new StringBuilder();
-
-        appendSection(sb, "finished tasks:", "finished at", report.completedTasks());
-        appendSection(sb, "unfinished tasks:", "created at", report.pendingTasks());
-
-        return sb.toString();
-    }
-
-    private void appendSection(StringBuilder sb, String header, String label, List<TaskReportDto> tasks) {
-        if (tasks.isEmpty()) {
-            return;
-        }
-
-        sb.append(header).append("\n");
-
-        for (TaskReportDto task : tasks) {
-            sb.append(task.title())
-                    .append(" (").append(label).append(" ")
-                    .append(dateTimeFormatter.format(task.timestamp()))
-                    .append(")\n");
-
-            if (task.text() != null && !task.text().isBlank()) {
-                sb.append("\t").append(task.text()).append("\n");
-            }
-
-            sb.append("\n");
-        }
-
-        sb.append("\n");
+        return """
+                 К сожалению, автоматический отчет по задачам не смог сформироваться\s
+                        из-за временных технических неполадок на стороне сервиса.
+                """;
     }
 }
