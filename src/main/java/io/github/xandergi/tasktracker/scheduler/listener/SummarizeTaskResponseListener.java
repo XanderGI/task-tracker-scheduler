@@ -15,10 +15,9 @@ public class SummarizeTaskResponseListener {
 
     @KafkaListener(topics = "${app.kafka.topics.summarization-responses}")
     public void handle(SummarizeTaskResponseEvent event) {
-        log.info("handle message: request id={}, status={}, text={}",
+        log.info("handle message: request id={}, status={}",
                 event.requestId(),
-                event.status(),
-                event.text());
+                event.status());
 
         responseService.handle(event);
     }
