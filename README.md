@@ -8,6 +8,6 @@
 
 ## Запуск
 
-Готовый Docker-образ используется в общем Compose. [Запуск полного стека](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
+Планировщик запускается в составе Task Tracker. Docker Compose и инструкция запуска всего проекта находятся в [`task-tracker-deploy`](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
 
 Для запуска из IDE нужны Kafka (`localhost:9094`) и backend (`http://localhost:8080`). **Значение `INTERNAL_JWT_SECRET_PHRASE` должно совпадать с настройкой backend.** Расписание можно задать через `REPORT_CRON`.
